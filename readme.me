@@ -1,0 +1,275 @@
+# 📚 API REST - Biblioteca Universitária
+
+## 📖 Descrição do Projeto
+
+Este projeto consiste no desenvolvimento de uma **API REST para gerenciamento de uma biblioteca universitária**, construída utilizando **Spring Boot** e seguindo **arquitetura em camadas**.
+
+A aplicação permite realizar operações de **cadastro, consulta, atualização e remoção de livros**, além de simular **empréstimos e devoluções**.
+
+O projeto foi desenvolvido como atividade prática para aplicar conceitos de **desenvolvimento de APIs REST, persistência de dados e organização de código em camadas**.
+
+---
+
+# 🎯 Objetivos
+
+* Desenvolver uma API REST utilizando Spring Boot
+* Aplicar arquitetura em camadas (Controller, Service, Repository e Model)
+* Integrar a aplicação com banco de dados em memória (H2)
+* Implementar operações CRUD
+* Simular regras de negócio de empréstimo e devolução de livros
+* Testar endpoints utilizando ferramentas HTTP
+
+---
+
+# 🛠 Tecnologias Utilizadas
+
+* Java 17
+* Spring Boot
+* Spring Web
+* Spring Data JPA
+* H2 Database
+* Maven
+* Lombok
+* Postman / Insomnia / Thunder Client
+* Visual Studio Code
+
+---
+
+# 🏗 Arquitetura do Projeto
+
+O projeto segue o padrão de **arquitetura em camadas**, separando responsabilidades:
+
+```
+Controller → recebe requisições HTTP
+
+Service → contém as regras de negócio
+
+Repository → acesso ao banco de dados
+
+Model → entidades do sistema
+```
+
+---
+
+# 📁 Estrutura do Projeto
+
+```
+biblioteca-api
+│
+├── src/main/java/com/facens/biblioteca_api
+│
+├── controller
+│   └── LivroController.java
+│
+├── service
+│   └── LivroService.java
+│
+├── repository
+│   └── LivroRepository.java
+│
+├── model
+│   └── Livro.java
+│
+├── BibliotecaApiApplication.java
+│
+├── src/main/resources
+│   ├── application.properties
+│   └── data.sql
+│
+├── screenshots
+│
+└── README.md
+```
+
+---
+
+# 🚀 Como Executar o Projeto
+
+## 1️⃣ Clonar o repositório
+
+```
+git clone https://github.com/SEU-USUARIO/biblioteca-api.git
+```
+
+---
+
+## 2️⃣ Acessar a pasta do projeto
+
+```
+cd biblioteca-api
+```
+
+---
+
+## 3️⃣ Executar a aplicação
+
+Utilizando Maven:
+
+```
+mvn spring-boot:run
+```
+
+---
+
+## 4️⃣ Acessar a API
+
+Após iniciar, a API estará disponível em:
+
+```
+http://localhost:8080
+```
+
+---
+
+# 🧪 Endpoint de Teste
+
+Para verificar se a API está funcionando:
+
+```
+GET /livros/teste
+```
+
+URL completa:
+
+```
+http://localhost:8080/livros/teste
+```
+
+Resposta esperada:
+
+```
+API da Biblioteca funcionando!
+```
+
+---
+
+# 📡 Endpoints da API
+
+| Método | Endpoint               | Descrição                   |
+| ------ | ---------------------- | --------------------------- |
+| GET    | /livros                | Listar todos os livros      |
+| GET    | /livros/{id}           | Buscar livro por ID         |
+| POST   | /livros                | Cadastrar livro             |
+| PUT    | /livros/{id}           | Atualizar livro             |
+| DELETE | /livros/{id}           | Remover livro               |
+| PUT    | /livros/{id}/emprestar | Realizar empréstimo         |
+| PUT    | /livros/{id}/devolver  | Realizar devolução          |
+| GET    | /livros/teste          | Testar funcionamento da API |
+
+---
+
+# 📘 Exemplo de Cadastro de Livro
+
+### Requisição
+
+```
+POST /livros
+```
+
+Body JSON:
+
+```json
+{
+  "titulo": "Clean Code",
+  "autor": "Robert Martin"
+}
+```
+
+---
+
+### Resposta
+
+```json
+{
+  "id": 1,
+  "titulo": "Clean Code",
+  "autor": "Robert Martin",
+  "emprestado": false,
+  "dataEmprestimo": null
+}
+```
+
+---
+
+# 📚 Simulação de Empréstimo
+
+### Requisição
+
+```
+PUT /livros/1/emprestar
+```
+
+### Regra aplicada
+
+* Um livro **não pode ser emprestado se já estiver emprestado**.
+
+---
+
+# 📥 Simulação de Devolução
+
+### Requisição
+
+```
+PUT /livros/1/devolver
+```
+
+### Regra aplicada
+
+* Um livro **não pode ser devolvido se não estiver emprestado**.
+
+---
+
+# 🗄 Banco de Dados H2
+
+O projeto utiliza banco de dados **em memória H2**.
+
+Console disponível em:
+
+```
+http://localhost:8080/h2-console
+```
+
+Configuração de acesso:
+
+```
+JDBC URL: jdbc:h2:mem:biblioteca
+User: sa
+Password: (deixar vazio)
+```
+
+Exemplo de consulta:
+
+```
+SELECT * FROM LIVRO;
+```
+
+---
+
+# 📸 Evidências da Execução
+
+As evidências do funcionamento da aplicação estão disponíveis na pasta:
+
+```
+screenshots/
+```
+
+Capturas incluídas:
+
+* Estrutura do projeto no VS Code
+* Aplicação executando no terminal
+* Endpoint `/livros/teste`
+* Listagem de livros
+* Cadastro de livro via Postman
+* Console H2 com consulta SQL
+
+---
+
+# 👨‍💻 Autor
+
+Projeto desenvolvido para atividade acadêmica utilizando **Spring Boot e arquitetura em camadas**.
+
+---
+
+# 📄 Licença
+
+Este projeto foi desenvolvido apenas para fins educacionais.
